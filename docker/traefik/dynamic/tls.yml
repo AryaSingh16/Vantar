@@ -1,0 +1,29 @@
+tls:
+  certificates:
+    - certFile: /certs/vantar.crt
+      keyFile: /certs/vantar.key
+
+http:
+  routers:
+    api:
+      rule: "PathPrefix(`/api/`)"
+      entryPoints:
+        - websecure
+      service: api
+      tls: {}
+    frontend:
+      rule: "PathPrefix(`/`)"
+      entryPoints:
+        - websecure
+      service: frontend
+      tls: {}
+  
+  services:
+    api:
+      loadBalancer:
+        servers:
+          - url: "http://fb-api:8000"
+    frontend:
+      loadBalancer:
+        servers:
+          - url: "http://fb-frontend:3000"

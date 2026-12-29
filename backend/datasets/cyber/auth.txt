@@ -1,0 +1,7 @@
+1,U1@DOM1,U1@DOM1,C1,C1,Kerberos,Interactive,LogOn,Success
+5,U2@DOM1,U2@DOM1,C2,C2,Kerberos,Interactive,LogOn,Success
+10,U3@DOM1,U3@DOM1,C3,C3,NTLM,Network,LogOn,Success
+15,U1@DOM1,U1@DOM1,C1,C1,Kerberos,Interactive,LogOn,Fail
+20,U1@DOM1,U1@DOM1,C1,C1,Kerberos,Interactive,LogOn,Fail
+25,U1@DOM1,U1@DOM1,C99,C1,Kerberos,Network,LogOn,Success
+30,U4@DOM1,U4@DOM1,C4,C4,Kerberos,Interactive,LogOn,Success
