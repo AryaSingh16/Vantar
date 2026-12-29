@@ -1,7 +1,7 @@
 [project]
-name = "fusion-bridge-backend"
+name = "vantar-backend"
 version = "0.1.0"
-description = "Fusion Bridge - Cyber-Financial Correlation Platform"
+description = "Vantar - Cyber-Financial Correlation Platform"
 requires-python = ">=3.11"
 dependencies = [
     "fastapi>=0.115.0",

@@ -19,8 +19,8 @@ cd ..
 echo "4. Container Vulnerability Scanning with Trivy"
 # Note: Requires trivy to be installed locally
 echo "Scanning API image..."
-trivy image fb-api:latest || echo "Trivy not found or image not built. Run 'docker-compose build' first and install Trivy."
+trivy image vantar-api:latest || echo "Trivy not found or image not built. Run 'docker compose build' first and install Trivy."
 echo "Scanning Worker image..."
-trivy image fb-worker:latest || echo "Trivy not found or image not built."
+trivy image vantar-worker:latest || echo "Trivy not found or image not built."
 
 echo "=== Scans Complete ==="

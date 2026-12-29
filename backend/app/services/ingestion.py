@@ -11,20 +11,20 @@ class IngestionService:
     def _get_topic_for_event(event_type: EventType) -> str:
         # Map event types to specific Kafka topics
         topic_map = {
-            EventType.AUTHENTICATION: "fb.events.auth",
-            EventType.DEVICE: "fb.events.device",
-            EventType.SESSION: "fb.events.auth", # Group with auth
-            EventType.ENDPOINT: "fb.events.endpoint",
-            EventType.NETWORK: "fb.events.network",
-            EventType.DNS: "fb.events.network", # Group with network
-            EventType.TRANSACTION: "fb.events.transaction",
-            EventType.BENEFICIARY: "fb.events.account",
-            EventType.ACCOUNT: "fb.events.account",
-            EventType.THREAT_INTEL: "fb.events.threat",
-            EventType.FRAUD_ALERT: "fb.events.alert",
-            EventType.ANALYST_DECISION: "fb.events.alert", # Group with alerts
+            EventType.AUTHENTICATION: "vantar.events.auth",
+            EventType.DEVICE: "vantar.events.device",
+            EventType.SESSION: "vantar.events.auth", # Group with auth
+            EventType.ENDPOINT: "vantar.events.endpoint",
+            EventType.NETWORK: "vantar.events.network",
+            EventType.DNS: "vantar.events.network", # Group with network
+            EventType.TRANSACTION: "vantar.events.transaction",
+            EventType.BENEFICIARY: "vantar.events.account",
+            EventType.ACCOUNT: "vantar.events.account",
+            EventType.THREAT_INTEL: "vantar.events.threat",
+            EventType.FRAUD_ALERT: "vantar.events.alert",
+            EventType.ANALYST_DECISION: "vantar.events.alert", # Group with alerts
         }
-        return topic_map.get(event_type, "fb.events.normalized")
+        return topic_map.get(event_type, "vantar.events.normalized")
 
     @staticmethod
     async def process_event(event_data: Dict[str, Any]) -> Tuple[bool, str]:
@@ -48,7 +48,7 @@ class IngestionService:
             
             if success:
                 # Also send to a normalized firehose topic for the correlation engine
-                await producer_service.send_event("fb.events.normalized", event_dict)
+                await producer_service.send_event("vantar.events.normalized", event_dict)
                 logger.info(f"[TRACE {event_dict['event_id']}] (b) pushed to Kafka topic {topic}")
                 return True, f"Event {event.event_id} processed successfully"
             else:

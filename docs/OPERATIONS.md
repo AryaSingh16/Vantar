@@ -30,7 +30,7 @@ Logs are output in JSON format when `APP_ENV=production`.
 
 ## Health Checks
 All services define Docker healthchecks.
-You can manually verify the API via `curl http://localhost:8000/api/v1/health`
+You can manually verify the API via `curl -k https://localhost/api/v1/health` (and readiness via `curl -k https://localhost/api/v1/health/ready`).
 
 ## Common Troubleshooting
 - **Kafka connection errors**: Ensure KRaft mode initialized correctly. Restart the kafka container and check logs for `CLUSTER_ID` mismatches.
@@ -38,7 +38,7 @@ You can manually verify the API via `curl http://localhost:8000/api/v1/health`
 - **Frontend can't reach API**: Check `VITE_API_URL` in frontend environment configuration and ensure CORS origins are set correctly on the backend.
 
 ## Backup and Restore
-Use standard `pg_dump` and `pg_restore` against the `fb-postgres` container.
+Use standard `pg_dump` and `pg_restore` against the `vantar-postgres` container.
 
 ## Scaling Considerations
 - The API is stateless and can scale horizontally.

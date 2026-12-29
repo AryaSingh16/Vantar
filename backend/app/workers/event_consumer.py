@@ -125,7 +125,7 @@ async def process_single_event(session: AsyncSession, event_data: dict) -> None:
 
 async def consume_events():
     settings = get_settings()
-    topics = ["fb.events.normalized"]
+    topics = ["vantar.events.normalized"]
 
     consumer = AIOKafkaConsumer(
         *topics,

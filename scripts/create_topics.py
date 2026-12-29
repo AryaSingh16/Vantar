@@ -1,36 +1,37 @@
 #!/usr/bin/env python3
-"""Create Kafka topics for Fusion Bridge."""
+"""Create Kafka topics for Vantar."""
 import os
 import sys
 
 # Placeholder for creating topics using kafka-python or similar library.
 # Topics to create:
-# fb.events.auth
-# fb.events.device
-# fb.events.endpoint
-# fb.events.network
-# fb.events.transaction
-# fb.events.account
-# fb.events.threat
-# fb.events.alert
-# fb.events.normalized
-# fb.pipeline.correlation
-# fb.pipeline.risk
+# vantar.events.auth
+# vantar.events.device
+# vantar.events.endpoint
+# vantar.events.network
+# vantar.events.transaction
+# vantar.events.account
+# vantar.events.threat
+# vantar.events.alert
+# vantar.events.normalized
+# vantar.events.dlq
+# vantar.pipeline.correlation
+# vantar.pipeline.risk
 
 def create_topics():
     topics = [
-        "fb.events.auth",
-        "fb.events.device",
-        "fb.events.endpoint",
-        "fb.events.network",
-        "fb.events.transaction",
-        "fb.events.account",
-        "fb.events.threat",
-        "fb.events.alert",
-        "fb.events.normalized",
+        "vantar.events.auth",
+        "vantar.events.device",
+        "vantar.events.endpoint",
+        "vantar.events.network",
+        "vantar.events.transaction",
+        "vantar.events.account",
+        "vantar.events.threat",
+        "vantar.events.alert",
+        "vantar.events.normalized",
         "vantar.events.dlq",
-        "fb.pipeline.correlation",
-        "fb.pipeline.risk"
+        "vantar.pipeline.correlation",
+        "vantar.pipeline.risk"
     ]
     
     print("Creating Kafka topics...")

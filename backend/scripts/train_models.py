@@ -8,7 +8,7 @@ from scripts.generate_training_data import generate_training_dataset
 from app.ml.pipeline import ml_pipeline
 
 async def train_all_models():
-    print("=== Fusion Bridge Model Training (Synthetic Dataset) ===")
+    print("=== Vantar Model Training (Synthetic Dataset) ===")
     
     all_events = generate_training_dataset()
     

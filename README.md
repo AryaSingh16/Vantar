@@ -100,7 +100,7 @@ graph TD
     Generator[Synthetic Stream Generator] -->|POST /api/v1/events/ingest| API
     API -->|Queue / Produce| Kafka[(Apache Kafka 3.7 KRaft)]
     
-    Kafka -->|fb.events.normalized| Worker[Python Event Worker]
+    Kafka -->|vantar.events.normalized| Worker[Python Event Worker]
     Worker -->|Failed retries > 3| DLQ[(vantar.events.dlq)]
     
     Worker -->|Entity Resolution & Risk Scoring| Postgres[(PostgreSQL 15)]

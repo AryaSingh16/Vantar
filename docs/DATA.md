@@ -31,7 +31,7 @@ Vantar provides adapters to ingest standard academic datasets for evaluation:
 - **LANL**: Cyber security event dataset.
 - **CIC-IDS**: Network intrusion dataset.
 
-*Note: These datasets are not included due to size and licensing. See `backend/adapters/README.md` for download links and usage instructions.*
+*Note: These datasets are not included due to size and licensing. See `backend/datasets/README.md` for download links and usage instructions.*
 
 ## Data Volume Recommendations
 For local development: 50,000 - 100,000 events.

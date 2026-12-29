@@ -5,7 +5,7 @@ from typing import List
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 class Settings(BaseSettings):
-    DATABASE_URL: str = "postgresql+asyncpg://fusion:fusion@localhost:5432/fusionbridge"
+    DATABASE_URL: str = "postgresql+asyncpg://vantar:vantar@localhost:5432/vantar"
     KAFKA_BOOTSTRAP_SERVERS: str = "localhost:9092"
     JWT_SECRET_KEY: str
     JWT_ALGORITHM: str = "HS256"

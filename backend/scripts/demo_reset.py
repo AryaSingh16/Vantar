@@ -6,7 +6,7 @@ from datetime import datetime, timedelta, timezone
 from sqlalchemy.ext.asyncio import create_async_engine, AsyncSession
 from sqlalchemy import text
 
-DATABASE_URL = os.environ.get("DATABASE_URL", "postgresql+asyncpg://fusion:fusion@localhost:5432/fusionbridge")
+DATABASE_URL = os.environ.get("DATABASE_URL", "postgresql+asyncpg://vantar:vantar@localhost:5432/vantar")
 
 async def clear_app_data():
     print("Clearing application data...")

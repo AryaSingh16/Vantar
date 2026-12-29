@@ -23,7 +23,7 @@ export const LiveStreamProvider = ({ children }: { children: React.ReactNode }) 
   const [signals, setSignals] = useState<Signal[]>([]);
   const [eventCount, setEventCount] = useState(0);
   const [sparklineData, setSparklineData] = useState(
-    Array.from({ length: 40 }).map((_, i) => ({ time: i, riskVelocity: 0, cyberCount: 0, finCount: 0, incidentName: "" }))
+    Array.from({ length: 40 }).map((_, i) => ({ time: i, rawWeight: 0, riskVelocity: 0, cyberCount: 0, finCount: 0, incidentName: "" }))
   );
   const [isLive, setIsLive] = useState(false);
 

@@ -46,6 +46,7 @@ models/*.joblib
 alerts.json
 
 # Internal / draft / personal files
+/ongoing/
 /*.docx
 /*.pdf
 /full_vantar.txt

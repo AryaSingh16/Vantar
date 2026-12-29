@@ -36,17 +36,11 @@ migrate-rollback: ## Rollback last migration
 test: ## Run all tests
 	cd backend && python -m pytest tests/ -v --tb=short
 
-test-unit: ## Run unit tests only
-	cd backend && python -m pytest tests/unit/ -v
+test-unit: ## Run core unit and feature tests
+	cd backend && python -m pytest tests/test_core.py tests/test_features.py tests/test_services.py tests/test_attack_chain.py -v
 
-test-integration: ## Run integration tests
-	cd backend && python -m pytest tests/integration/ -v
-
-test-security: ## Run security tests
-	cd backend && python -m pytest tests/security/ -v
-
-test-e2e: ## Run end-to-end tests
-	cd backend && python -m pytest tests/e2e/ -v
+test-security: ## Run auth and security upgrade tests
+	cd backend && python -m pytest tests/test_auth.py tests/test_security_upgrades.py -v
 
 test-cov: ## Run tests with coverage
 	cd backend && python -m pytest tests/ -v --cov=app --cov-report=html

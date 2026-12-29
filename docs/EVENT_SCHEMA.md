@@ -15,35 +15,35 @@ All events passing through Vantar are mapped to a canonical schema before being 
 
 ## Event Types
 
-### 1. Auth Events (`fb.events.auth`)
+### 1. Auth Events (`vantar.events.auth`)
 Login attempts, MFA challenges, password resets.
 - Details: `status` (SUCCESS, FAILED), `auth_method` (PASSWORD, BIOMETRIC, OTP)
 
-### 2. Device Events (`fb.events.device`)
+### 2. Device Events (`vantar.events.device`)
 New device registrations, hardware changes, OS updates.
 - Details: `os_version`, `browser`, `is_rooted`
 
-### 3. Endpoint Events (`fb.events.endpoint`)
+### 3. Endpoint Events (`vantar.events.endpoint`)
 Malware detections, unusual process executions on internal endpoints.
 - Details: `process_name`, `hash`, `severity`
 
-### 4. Network Events (`fb.events.network`)
+### 4. Network Events (`vantar.events.network`)
 VPN logins, proxy usage, unusual port access.
 - Details: `destination_ip`, `bytes_transferred`, `protocol`
 
-### 5. Transaction Events (`fb.events.transaction`)
+### 5. Transaction Events (`vantar.events.transaction`)
 Fund transfers, payments, card authorizations.
 - Details: `amount`, `currency`, `beneficiary_account`, `channel` (WEB, MOBILE)
 
-### 6. Account Events (`fb.events.account`)
+### 6. Account Events (`vantar.events.account`)
 Profile updates, limit changes, credential modifications.
 - Details: `field_changed`, `old_value`, `new_value`
 
-### 7. Threat Events (`fb.events.threat`)
+### 7. Threat Events (`vantar.events.threat`)
 Threat intelligence matches (e.g., known bad IP).
 - Details: `indicator_type`, `value`, `confidence`
 
-### 8. Alert Events (`fb.events.alert`)
+### 8. Alert Events (`vantar.events.alert`)
 Internal system alerts.
 - Details: `rule_id`, `description`
 

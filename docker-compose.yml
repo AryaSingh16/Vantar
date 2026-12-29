@@ -1,27 +1,27 @@
-version: "3.9"
+name: vantar
 
 services:
   postgres:
     image: postgres:15-alpine
-    container_name: fb-postgres
+    container_name: vantar-postgres
     environment:
-      POSTGRES_USER: fusion
-      POSTGRES_PASSWORD: fusion
-      POSTGRES_DB: fusionbridge
+      POSTGRES_USER: vantar
+      POSTGRES_PASSWORD: vantar
+      POSTGRES_DB: vantar
     ports:
       - "5433:5432"
     volumes:
       - postgres_data:/var/lib/postgresql/data
       - ./docker/postgres/init.sql:/docker-entrypoint-initdb.d/init.sql
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U fusion -d fusionbridge"]
+      test: ["CMD-SHELL", "pg_isready -U vantar -d vantar"]
       interval: 10s
       timeout: 5s
       retries: 5
 
   kafka:
     image: apache/kafka:3.7.0
-    container_name: fb-kafka
+    container_name: vantar-kafka
     environment:
       KAFKA_NODE_ID: 1
       KAFKA_PROCESS_ROLES: broker,controller
@@ -36,7 +36,7 @@ services:
       KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR: 1
       KAFKA_TRANSACTION_STATE_LOG_REPLICATION_FACTOR: 1
       KAFKA_TRANSACTION_STATE_LOG_MIN_ISR: 1
-      CLUSTER_ID: "fusion-bridge-kafka-cluster-001"
+      CLUSTER_ID: "vantar-kafka-cluster-001"
     ports:
       - "29092:29092"
     healthcheck:
@@ -48,7 +48,7 @@ services:
 
   traefik:
     image: traefik:v2.10
-    container_name: fb-traefik
+    container_name: vantar-traefik
     ports:
       - "80:80"
       - "443:443"
@@ -67,11 +67,11 @@ services:
     build:
       context: .
       dockerfile: docker/api.Dockerfile
-    container_name: fb-api
+    container_name: vantar-api
     expose:
       - "8000"
     environment:
-      - DATABASE_URL=postgresql+asyncpg://fusion:fusion@postgres:5432/fusionbridge
+      - DATABASE_URL=postgresql+asyncpg://vantar:vantar@postgres:5432/vantar
       - KAFKA_BOOTSTRAP_SERVERS=kafka:9092
       - JWT_SECRET_KEY=${JWT_SECRET_KEY:-change-me-in-production}
       - APP_ENV=development
@@ -100,9 +100,9 @@ services:
     build:
       context: .
       dockerfile: docker/worker.Dockerfile
-    container_name: fb-worker
+    container_name: vantar-worker
     environment:
-      - DATABASE_URL=postgresql+asyncpg://fusion:fusion@postgres:5432/fusionbridge
+      - DATABASE_URL=postgresql+asyncpg://vantar:vantar@postgres:5432/vantar
       - KAFKA_BOOTSTRAP_SERVERS=kafka:9092
       - JWT_SECRET_KEY=${JWT_SECRET_KEY:-change-me-in-production}
     depends_on:
@@ -119,9 +119,9 @@ services:
     build:
       context: .
       dockerfile: docker/worker.Dockerfile
-    container_name: fb-event-generator
+    container_name: vantar-event-generator
     environment:
-      - DATABASE_URL=postgresql+asyncpg://fusion:fusion@postgres:5432/fusionbridge
+      - DATABASE_URL=postgresql+asyncpg://vantar:vantar@postgres:5432/vantar
       - JWT_SECRET_KEY=${JWT_SECRET_KEY:-change-me-in-production}
     command: python -m scripts.replay --speed 0.5
     depends_on:
@@ -136,7 +136,7 @@ services:
     build:
       context: ./frontend
       dockerfile: ../docker/frontend.Dockerfile
-    container_name: fb-frontend
+    container_name: vantar-frontend
     expose:
       - "3000"
     environment:

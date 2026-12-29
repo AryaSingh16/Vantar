@@ -3,7 +3,7 @@ from datetime import datetime, timedelta
 
 def extract_features(event: dict, history: list) -> dict:
     """
-    Stateful Feature Extractor for Fusion Bridge.
+    Stateful Feature Extractor for Vantar.
     Extracts features from the current event and a window of recent historical events.
     This exact code is used for BOTH training and live inference (preventing train-serving skew).
     """

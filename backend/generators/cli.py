@@ -4,7 +4,7 @@ from .base import GeneratorConfig
 from .synthetic_source import SyntheticSource
 
 def main():
-    parser = argparse.ArgumentParser(description="Fusion Bridge Synthetic Event Generator")
+    parser = argparse.ArgumentParser(description="Vantar Synthetic Event Generator")
     parser.add_argument("--events", type=int, default=50000)
     parser.add_argument("--seed", type=int, default=42)
     parser.add_argument("--users", type=int, default=200)

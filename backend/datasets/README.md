@@ -1,4 +1,4 @@
-# Fusion Bridge Datasets
+# Vantar Datasets
 
 This directory is intended for holding open-source datasets for realistic cross-domain fraud simulation.
 

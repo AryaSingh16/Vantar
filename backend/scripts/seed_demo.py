@@ -1,5 +1,5 @@
 """
-Demo seed script for Fusion Bridge.
+Demo seed script for Vantar.
 Inserts a self-consistent set of demo data directly into the database.
 Safe to re-run — uses INSERT ... ON CONFLICT DO NOTHING for idempotency.
 
@@ -7,7 +7,7 @@ Usage:
     python -m scripts.seed_demo
 
 Environment variables (auto-read from .env / docker env):
-    DATABASE_URL  (default: postgresql+asyncpg://fusion:fusion@localhost:5432/fusionbridge)
+    DATABASE_URL  (default: postgresql+asyncpg://vantar:vantar@localhost:5432/vantar)
 """
 
 import asyncio
@@ -22,7 +22,7 @@ sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
 
 DATABASE_URL = os.environ.get(
     "DATABASE_URL",
-    "postgresql+asyncpg://fusion:fusion@localhost:5432/fusionbridge"
+    "postgresql+asyncpg://vantar:vantar@localhost:5432/vantar"
 )
 
 NOW = datetime.now(timezone.utc)

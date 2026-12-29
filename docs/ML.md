@@ -30,11 +30,11 @@ The primary model is a LightGBM classifier chosen for its speed, handling of tab
 ## Explainability (SHAP)
 Because decision interpretability is critical in security, we compute SHAP (SHapley Additive exPlanations) values for every prediction. These are exposed via the API to show analysts exactly which features contributed to the risk score.
 
-## Drift Detection
-We calculate the Population Stability Index (PSI) on incoming feature distributions compared to the training baseline to detect concept drift.
+## Drift Detection (Schema Ready / Planned)
+Database tables (`drift_reports`, `feature_stats`) exist for storing drift telemetry, though automated Population Stability Index (PSI) calculation is not yet wired into a live scheduled job.
 
-## Champion/Challenger Pattern
-Models are versioned and can be deployed in shadow mode (challenger) alongside the active model (champion) to compare performance on live data before promotion.
+## Champion/Challenger Pattern (Schema Ready / Planned)
+The `model_versions` table includes an `is_champion` flag for versioned promotion, though automated shadow-mode evaluation against live traffic is planned rather than active.
 
 ## Limitations
 Models are currently trained entirely on synthetic data, limiting their real-world applicability without fine-tuning on actual institutional data.

@@ -12,9 +12,9 @@ All notable improvements, security hardening, reliability upgrades, and document
 - **Deprecated `datetime.utcnow()`**: Replaced deprecated call with timezone-aware `datetime.now(timezone.utc)` in `health.py`.
 - **Fixed Makefile Container Target**: Updated `make demo` to invoke `docker compose exec api ...` (matching compose service name).
 - **Added Dockerignore Hygiene**: Added root `.dockerignore` and `frontend/.dockerignore` eliminating 190MB+ of `node_modules` transfer overhead on builds.
-- **Marked Legacy Stub**: Updated `scripts/seed.py` with deprecation notice redirecting to `backend/scripts/seed_demo.py` and `backend/scripts/seed_users.py`.
+- **Deprecated Legacy Stub**: Deprecated and later removed orphaned `scripts/seed.py` in favor of `backend/scripts/seed_demo.py` and `backend/scripts/seed_users.py`.
 - **Consistent Naming**: Aligned project titles, log messages, and HTML metadata from "Fusion Bridge" to "Vantar".
-- **Baseline Report**: Authored comprehensive status audit in `docs/BASELINE.md`.
+- **Baseline Report**: Authored point-in-time status audit `BASELINE.md` (subsequently archived locally under ignored `ongoing/`).
 
 ### Step 1: Secrets & Hygiene
 - **Removed Committed Credentials & TLS Private Key**: Added `docker/traefik/certs/`, `*.key`, `*.crt`, `*.pem` to `.gitignore`.
@@ -30,7 +30,7 @@ All notable improvements, security hardening, reliability upgrades, and document
 - **JWT Token Revocation & Shortened Lifetime**:
   - Shortened access-token lifetime to 15 minutes.
   - Added unique `jti` claim to all access tokens.
-  - Created `revoked_tokens` table in PostgreSQL via new forward-only Alembic migration `004_sec_rel_upgrades.py`.
+  - Created `revoked_tokens` table in PostgreSQL via new forward-only Alembic migration `004_security_and_reliability_upgrades.py`.
   - Added `POST /api/v1/auth/logout` endpoint that revokes the token's `jti`.
   - Updated `get_current_user` dependency to reject revoked tokens immediately.
 - **Cryptographic Audit Log Hash Chaining**:

@@ -3,77 +3,62 @@
 Base URL: `/api/v1`
 
 ## Authentication
-Requires a JWT Bearer token in the `Authorization` header.
+Protected endpoints require a JWT Bearer token in the `Authorization` header.
 
 ## Endpoints
 
-### Auth
-- `POST /auth/login`: Authenticate and receive JWT.
-- `POST /auth/register`: Register a new user.
+### Auth (`/auth`)
+- `POST /auth/token`: OAuth2 password form login; returns a JWT access token.
+- `POST /auth/login`: JSON login (`LoginRequest`); returns a JWT access token and user metadata (`LoginResponse`).
+- `POST /auth/register`: Register a new user (`201 Created`, `UserResponse`).
+- `POST /auth/logout`: Revoke the caller's current JWT `jti` via the `revoked_tokens` table.
 
-### Alerts
-- `GET /alerts`: List alerts with filtering and pagination.
-- `GET /alerts/{id}`: Get alert details.
-- `PATCH /alerts/{id}`: Update alert status.
+### Alerts (`/alerts`)
+- `GET /alerts/`: List alerts.
+- `GET /alerts/{alert_id}`: Get alert details.
+- `PATCH /alerts/{alert_id}/status`: Update alert status.
 
-### Attack Chains
-- `GET /attack-chains`: List correlated attack chains.
-- `GET /attack-chains/{id}`: Get chain details.
-- `GET /attack-chains/{id}/timeline`: Get chronologically ordered events for a chain.
+### Attack Chains (`/attack-chains`)
+- `GET /attack-chains/`: List correlated attack chains.
+- `GET /attack-chains/{chain_id_or_pk}`: Get attack chain details and associated events.
 
-### Entities
-- `GET /entities/{id}`: Get entity details.
-- `GET /entities/{id}/relationships`: Get entity graph.
-- `GET /entities/{id}/events`: Get events associated with an entity.
+### Entities (`/entities`)
+- `GET /entities/`: List resolved entities.
+- `GET /entities/mule-networks`: List detected mule account clusters.
+- `GET /entities/{entity_id}/graph`: Get entity relationship graph.
 
-### Investigations
-- `GET /investigations`: List investigations.
-- `GET /investigations/{id}`: Get investigation details.
-- `POST /investigations`: Start a new investigation.
-- `POST /investigations/{id}/decision`: Record a decision.
-- `PATCH /investigations/{id}`: Update notes/status.
+### Investigations (`/investigations`)
+- `GET /investigations/`: List investigations.
+- `GET /investigations/{investigation_id}`: Get investigation details, context, and explainability payload.
+- `POST /investigations/`: Create a new investigation.
+- `POST /investigations/{investigation_id}/decisions`: Record an analyst verdict.
 
-### Risk
-- `GET /risk/{entity_id}`: Get current risk score and SHAP explanations.
-- `GET /risk/{entity_id}/history`: Get historical risk scores over time.
+### Risk (`/risk`)
+- `GET /risk/scores`: List computed entity risk scores.
 
-### Events
-- `GET /events`: Search raw events.
-- `GET /events/{id}`: Get event details.
-- `POST /events/ingest`: Ingest a batch of external events.
+### Events & Streaming (`/events`, `/stream`)
+- `POST /events/ingest`: Ingest a normalized event (`202 Accepted`, 1 MB body limit, strict `extra="forbid"` schema).
+- `GET /events/stats`: Return aggregate event statistics.
+- `GET /stream/`: Server-Sent Events (SSE) live signal stream.
 
-### Models
-- `GET /models`: List deployed ML models.
-- `GET /models/{id}`: Get model details.
-- `GET /models/{id}/metrics`: View performance metrics.
-- `GET /models/{id}/drift`: View data drift statistics (PSI).
+### Machine Learning (`/ml`)
+- `POST /ml/train`: Trigger background training on events in the database (admin only).
 
-### System
-- `GET /audit`: View audit logs for user actions.
-- `GET /health`: Basic health check.
-- `GET /ready`: Deep readiness check (DB, Kafka).
+### Audit & Observability (`/audit`, `/health`, root `/metrics`)
+- `GET /audit/logs`: Retrieve hash-chained audit logs.
+- `GET /audit/verify`: Verify SHA-256 hash-chain integrity across audit logs.
+- `GET /health`: Basic health check (DB connectivity & status).
+- `GET /health/live`: Liveness probe.
+- `GET /health/ready`: Readiness probe (PostgreSQL and Kafka metadata).
+- `GET /health/metrics` and `GET /metrics`: Prometheus exposition metrics.
 
 ## Error Response Format
+Standard FastAPI JSON errors:
 ```json
 {
-  "error": {
-    "code": "ERROR_CODE",
-    "message": "Human readable message",
-    "details": []
-  }
-}
-```
-
-## Pagination Format
-```json
-{
-  "items": [],
-  "total": 100,
-  "page": 1,
-  "size": 20,
-  "pages": 5
+  "detail": "Human readable error message"
 }
 ```
 
 ## Rate Limiting
-APIs are rate-limited per user/IP. Standard limit is 100 requests per minute.
+API routes are rate-limited per client IP via SlowAPI (default `200/minute`), with login lockout protection (`LoginLockoutManager`: 5 failed attempts within 5 minutes locks the user/IP for 15 minutes).
